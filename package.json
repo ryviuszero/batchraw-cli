@@ -1,0 +1,74 @@
+{
+  "name": "batchraw",
+  "version": "0.1.0",
+  "description": "Zero-native-dependency local CLI & Node library to batch-convert camera RAWs (CR3, CR2, ARW, NEF, NRW, DNG, RAF, RW2, ORF, PEF) with automatic LibRaw WASM fallback for reduced previews, split multipage TIFFs, and strip EXIF/GPS metadata.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://batchraw.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ryviuszero/batchraw-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ryviuszero/batchraw-cli/issues"
+  },
+  "bin": {
+    "batchraw": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node dist/cli.js --version && node dist/cli.js --help",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "libraw-wasm": "^1.6.0",
+    "utif2": "^4.1.0"
+  },
+  "keywords": [
+    "raw-to-jpg",
+    "batch-raw",
+    "cr3",
+    "cr2",
+    "arw",
+    "nef",
+    "nrw",
+    "dng",
+    "raf",
+    "rw2",
+    "orf",
+    "pef",
+    "libraw",
+    "wasm",
+    "tiff",
+    "multipage-tiff",
+    "exif-remover",
+    "gps",
+    "photography",
+    "cli",
+    "local-first",
+    "privacy",
+    "agent-skill"
+  ],
+  "devDependencies": {
+    "esbuild": "^0.27.7",
+    "typescript": "^5.7.3"
+  }
+}
