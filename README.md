@@ -27,6 +27,20 @@ npx batchraw ./scan.tiff --out ./pages
 npx batchraw ./SDCard --dry-run --json
 ```
 
+### Install as AI Agent Skills (`skills.sh`)
+
+Give Claude Code, Cursor, Codex, or Antigravity direct local RAW, EXIF, and TIFF capabilities:
+
+```bash
+# Install all 3 task-focused skills (raw-to-jpg, remove-exif, tiff-to-jpg)
+npx skills add ryviuszero/batchraw-cli
+
+# Or install a specific skill
+npx skills add ryviuszero/batchraw-cli --skill raw-to-jpg
+npx skills add ryviuszero/batchraw-cli --skill remove-exif
+npx skills add ryviuszero/batchraw-cli --skill tiff-to-jpg
+```
+
 ---
 
 ## Why `batchraw` vs Existing Tools?

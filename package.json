@@ -7,13 +7,13 @@
   "homepage": "https://batchraw.com/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ryviuszero/batchraw-cli.git"
+    "url": "git+https://github.com/ryviuszero/batchraw-cli.git"
   },
   "bugs": {
     "url": "https://github.com/ryviuszero/batchraw-cli/issues"
   },
   "bin": {
-    "batchraw": "./dist/cli.js"
+    "batchraw": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -27,7 +27,7 @@
     "dist",
     "README.md",
     "LICENSE",
-    "SKILL.md"
+    "skills"
   ],
   "engines": {
     "node": ">=20.0.0"
