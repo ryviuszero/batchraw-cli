@@ -9,8 +9,8 @@ Read and audit EXIF metadata, GPS coordinates, camera exposure settings, and sen
 
 ## When to Use / When Not to Use
 
-- **Use when** the user asks to view EXIF data, read camera settings (shutter speed, aperture, ISO, focal length, capture date, make/model), check whether photos contain GPS coordinates before sharing, audit a folder of photos/RAWs for privacy risks, or inspect whether a camera RAW embeds a full-size or reduced JPEG preview.
-- **Do NOT use for** editing/writing custom EXIF tags, or inspecting PDF / MP4 / MOV / HEIC metadata.
+- **Use when** the user asks to view EXIF data, read camera settings (shutter speed, aperture, ISO, focal length, capture date, make/model), check whether photos contain GPS coordinates before sharing, audit a folder of photos/RAWs for privacy risks, inspect whether a camera RAW embeds a full-size or reduced JPEG preview, or dig into deep MakerNotes / XMP / IPTC metadata (via optional `exiftool` fallback).
+- **Do NOT use for** editing/writing custom EXIF tags.
 
 ## Prerequisites & Safety Guarantees
 
@@ -49,6 +49,27 @@ Format the parsed JSON into a concise summary table for the user:
 - For single photos: show Camera, Exposure (`shutter · aperture · ISO · focal`), Capture Date, Dimensions/Orientation, and **GPS Status** (highlight clearly if GPS coordinates are present).
 - For folders: report total scanned files, format breakdown (`formats`), how many files contain GPS coordinates, and list any GPS-tagged files or reduced-preview RAWs.
 - **Helpful next step**: If GPS or private metadata is found, offer to strip it cleanly without modifying originals via `npx --yes batchraw <input_path> --exif-only --out <clean_dir> --json` (or `--strip-exif` when converting RAWs).
+
+### 4. Deep-Metadata Fallback (`exiftool`, Only When Needed)
+
+`npx batchraw` covers the high-frequency photography & privacy fields in ~10 ms with zero system dependencies. **Only fall back to `exiftool`** when:
+- The user explicitly asks for deep MakerNotes or extended tags not returned by `batchraw` (e.g., **shutter count / `ShutterCount`**, **lens model / lens serial**, **camera serial number**, **AF points**, **copyright / artist / XMP / IPTC captions & keywords**, **ICC profile**, or **non-photo formats** like `HEIC`, `AVIF`, `MP4`, `MOV`, `PDF`), OR
+- `batchraw` returned no `inspection.exif` for the requested field.
+
+Fallback procedure:
+1. Check if `exiftool` is available locally:
+   ```bash
+   exiftool -ver
+   ```
+2. **If `exiftool` is installed**, query the target file in structured JSON and merge the requested fields into your report:
+   ```bash
+   exiftool -j -G1 -a -s <input_file>
+   ```
+   *(For a specific tag such as shutter count or lens model, filter with e.g. `exiftool -j -ShutterCount -ImageCount -LensModel -SerialNumber <input_file>`.)*
+3. **If `exiftool` is NOT installed**, still present everything `batchraw` already extracted, and clearly state which deep field requires `exiftool` along with the one-line install command for the user's OS:
+   - macOS: `brew install exiftool`
+   - Windows: `winget install OliverBetz.ExifTool`
+   - Ubuntu/Debian: `sudo apt install libimage-exiftool-perl`
 
 ## Visual Browser Alternative
 
