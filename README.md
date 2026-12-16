@@ -32,13 +32,14 @@ npx batchraw ./SDCard --dry-run --json
 Give Claude Code, Cursor, Codex, or Antigravity direct local RAW, EXIF, and TIFF capabilities:
 
 ```bash
-# Install all 3 task-focused skills (raw-to-jpg, remove-exif, tiff-to-jpg)
+# Install all 4 task-focused skills (raw-to-jpg, remove-exif, tiff-to-jpg, exif-viewer)
 npx skills add ryviuszero/batchraw-cli
 
 # Or install a specific skill
 npx skills add ryviuszero/batchraw-cli --skill raw-to-jpg
 npx skills add ryviuszero/batchraw-cli --skill remove-exif
 npx skills add ryviuszero/batchraw-cli --skill tiff-to-jpg
+npx skills add ryviuszero/batchraw-cli --skill exif-viewer
 ```
 
 ---
